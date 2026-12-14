@@ -82,6 +82,7 @@ itself.
 | `settings:excluded_app_added` | mac | — | — | An app is added to the per-app exclusion list in Settings. |
 | `settings:reconnect_at_launch_toggled` | mac | `enabled` | `true`, `false` | The "reconnect speakers at launch" switch is toggled. |
 | `settings:launch_at_login_toggled` | mac | `enabled` | `true`, `false` | The "launch at login" switch is toggled (fires on the attempted state, whether or not macOS honors it). |
+| `settings:menu_bar_icon_changed` | mac | `style` | `audiout`, `speaker` | The "Menu bar icon" choice in Settings › General is changed. |
 | `update:ready_prompt_shown` | mac | `reminder` | `true`, `false` | The "new version is ready" alert is shown: `false` when the background download finishes, `true` for each repeat while the update still waits to install. |
 | `update:ready_prompt_answered` | mac | `choice`, `reminder` | `choice`: `restart`, `later`; `reminder`: `true`, `false` | The "new version is ready" alert is answered. `restart` installs the update and relaunches now; `later` leaves it to install when the app quits. |
 | `speaker:privacy_settings_opened` | mac | `access` | `local_network` | The Speakers overview's "Local Network access is off" row's Open Privacy Settings… button opens macOS's Privacy & Security ▸ Local Network pane. |
