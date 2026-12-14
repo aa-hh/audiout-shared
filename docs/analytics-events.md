@@ -83,6 +83,8 @@ itself.
 | `settings:reconnect_at_launch_toggled` | mac | `enabled` | `true`, `false` | The "reconnect speakers at launch" switch is toggled. |
 | `settings:launch_at_login_toggled` | mac | `enabled` | `true`, `false` | The "launch at login" switch is toggled (fires on the attempted state, whether or not macOS honors it). |
 | `settings:menu_bar_icon_changed` | mac | `style` | `audiout`, `speaker` | The "Menu bar icon" choice in Settings › General is changed. |
+| `update:ready_prompt_shown` | mac | `reminder` | `true`, `false` | The "new version is ready" alert is shown: `false` when the background download finishes, `true` for each repeat while the update still waits to install. |
+| `update:ready_prompt_answered` | mac | `choice`, `reminder` | `choice`: `restart`, `later`; `reminder`: `true`, `false` | The "new version is ready" alert is answered. `restart` installs the update and relaunches now; `later` leaves it to install when the app quits. |
 | `speaker:privacy_settings_opened` | mac | `access` | `local_network` | The Speakers overview's "Local Network access is off" row's Open Privacy Settings… button opens macOS's Privacy & Security ▸ Local Network pane. |
 | `surface:shown` | mac | `screen` | the screen shown (mixer, scenes, and so on) | The app's popover or window is shown after being hidden. |
 | `surface:screen_selected` | mac | `screen` | `mixer`, `groups` (the Scenes screen; the value name is unchanged on purpose), `speakers`, `settings` | The user switches tabs/screens inside the app's surface. |
@@ -95,7 +97,8 @@ itself.
 | `airplay:code_submitted` | mac | `kind`, `outcome`, `source` | `kind`: `password`, `onScreenCode`; `outcome`: `accepted`, `rejected`, `failed`; `source`: `mac`, `phone` | A submitted password or on-screen code's connection attempt ends: connected, refused as wrong, or failed for another reason. |
 | `airplay:code_forgotten` | mac | `kind` | `password`, `onScreenCode` | The user removes a speaker's saved password or pairing key from the device page. |
 | `streaming:daily_active` | mac | `speaker_count` | count of non-local connected speakers | Once per local calendar day, the first time audio reaches a speaker. |
-| `scene:created` | mac | `source`; `member_count`, `already_existed` (only from the sheet) | `source`: `sheet` or `mixer`; `member_count`: count of speakers in the new scene; `already_existed`: `true`/`false` | A scene is saved, either from the mixer's "Save as scene" (which sends only `source: mixer`) or the dedicated creation sheet (which sends `source: sheet` plus `member_count` and `already_existed`). |
+| `scene:created` | mac | `source`; `member_count`, `already_existed` (only from the sheet and suggestions) | `source`: `sheet`, `mixer` or `suggested`; `member_count`: count of speakers in the new scene; `already_existed`: `true`/`false` | A scene is saved, either from the mixer's "Save as scene" (which sends only `source: mixer`), the dedicated creation sheet (which sends `source: sheet` plus `member_count` and `already_existed`), or a suggested scene clicked in the Scenes sidebar (which sends `source: suggested` plus `member_count` and `already_existed`). |
+| `scene:suggestions_hidden` | mac | — | — | The person clicks "Hide" on the Scenes sidebar's suggested scenes. Sent once; the block stays hidden after that. |
 | `scene:renamed` | mac | — | — | A scene is renamed and saved. |
 | `scene:membership_changed` | mac | `added` | `true`, `false` | A speaker is checked or unchecked in a scene's membership editor. |
 | `scene:deleted` | mac | — | — | A scene is deleted. |
